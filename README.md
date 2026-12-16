@@ -1,42 +1,42 @@
-# Introdução à Matemática Computacional (MATLAB)
+# Introduction to Computational Mathematics (MATLAB)
 
-Projetos da unidade curricular **Introdução à Matemática Computacional**, da Licenciatura em Engenharia Eletrónica (LEE) do Instituto Superior Técnico, em 2024/2025. Projetos de grupo.
+Projects for the **Introduction to Computational Mathematics** course of the BSc in Electronics Engineering at Instituto Superior Técnico (IST), 2024/2025. Group projects.
 
-Os dois projetos estão implementados em MATLAB. Cada pasta tem as funções principais (`.m`) e os Live Scripts originais (`.mlx`), com uma cópia em `.m` para se poder ler o código diretamente no GitHub.
-
----
-
-## Projeto 1: Iteração de ponto fixo e método de Newton
-
-<p align="center"><img src="imagens/pontos-fixos.png" width="420" alt="Gráfico de g(x) e dos pontos fixos"></p>
-
-- **[`ex_1.m`](projeto-1-ponto-fixo-newton/ex_1.m)**: itera a sucessão `x(n+1) = a·x(n)²·(1 − x(n))` e para quando duas iterações consecutivas diferem menos do que `ε`. Assim deteta se a sucessão converge e para que limite.
-- **[`ex_2.m`](projeto-1-ponto-fixo-newton/ex_2.m)**: **método de Newton** genérico, que recebe a função e a derivada, para encontrar zeros de funções (por exemplo, `6x²(1 − x) = 0.211`).
-
-Com `a = 6`, a função `g(x) = 6x²(1 − x)` tem três pontos fixos: `x = 0`, `x ≈ 0.21133` e `x ≈ 0.78868`. O projeto estuda para qual deles a iteração converge, conforme o valor inicial.
+Both projects are implemented in MATLAB. Each folder has the main functions (`.m`) and the original Live Scripts (`.mlx`), plus a `.m` copy of each Live Script so the code can be read directly on GitHub.
 
 ---
 
-## Projeto 2: Modelo epidemiológico SEIQV com o método de Heun
+## Project 1: Fixed-point iteration and Newton's method
 
-<p align="center"><img src="imagens/seiqv-evolucao.png" width="520" alt="Evolução de S, E, I, Q e V ao longo do tempo"></p>
+<p align="center"><img src="imagens/pontos-fixos.png" width="420" alt="Plot of g(x) and its fixed points"></p>
 
-Resolução numérica de um sistema de 5 equações diferenciais que divide a população em cinco grupos: **S**uscetíveis, **E**xpostos, **I**nfetados, **Q**uarentena e **V**acinados.
+- **[`ex_1.m`](projeto-1-ponto-fixo-newton/ex_1.m)**: iterates the sequence `x(n+1) = a·x(n)²·(1 − x(n))` and stops when two consecutive iterates differ by less than `ε`, detecting whether the sequence converges and to which limit.
+- **[`ex_2.m`](projeto-1-ponto-fixo-newton/ex_2.m)**: generic **Newton's method**, given the function and its derivative, to find roots of functions (e.g. `6x²(1 − x) = 0.211`).
 
-- **[`Metodo.m`](projeto-2-modelo-seiqv/Metodo.m)**: **método dos trapézios explícito (Heun)** para sistemas de EDOs. Faz um passo de Euler como previsão e depois corrige com a média dos declives.
-- **[`f.m`](projeto-2-modelo-seiqv/f.m)**: as equações do modelo SEIQV e os seus parâmetros.
+With `a = 6`, the function `g(x) = 6x²(1 − x)` has three fixed points: `x = 0`, `x ≈ 0.21133` and `x ≈ 0.78868`. The project studies which of them the iteration converges to, depending on the starting value.
 
-O que cada exercício faz:
+---
 
-| Exercício | O que faz |
+## Project 2: SEIQV epidemic model with Heun's method
+
+<p align="center"><img src="imagens/seiqv-evolucao.png" width="520" alt="Evolution of S, E, I, Q and V over time"></p>
+
+Numerical solution of a system of 5 differential equations that splits the population into five groups: **S**usceptible, **E**xposed, **I**nfected, **Q**uarantined and **V**accinated.
+
+- **[`Metodo.m`](projeto-2-modelo-seiqv/Metodo.m)**: **explicit trapezoidal method (Heun)** for systems of ODEs: an Euler step as a predictor, then a correction with the average of the slopes.
+- **[`f.m`](projeto-2-modelo-seiqv/f.m)**: the SEIQV model equations and parameters.
+
+What each exercise does:
+
+| Exercise | What it does |
 |---|---|
-| 1.a | Evolução dos 5 grupos para `t ∈ [0, 1000]` (gráfico acima) |
-| 1.b | Simulação até `t = 200 000`. Obtém-se `S ≈ 3324.9` e `V ≈ 96675`, valores muito próximos do equilíbrio sem infeção calculado analiticamente (`S = 3333.3`, `V = 96666.7`) |
-| 1.c | Estudo da convergência: reduzir o passo para metade divide o erro por cerca de 4, o que confirma que o método é de **2.ª ordem** |
-| 2.a e 2.b | Efeito da taxa de quarentena dos infetados, `α2`: quanto maior `α2`, mais baixo é o pico de infetados |
+| 1.a | Evolution of the 5 groups for `t ∈ [0, 1000]` (plot above) |
+| 1.b | Simulation up to `t = 200 000`: `S ≈ 3324.9` and `V ≈ 96675`, very close to the analytical infection-free equilibrium (`S = 3333.3`, `V = 96666.7`) |
+| 1.c | Convergence study: halving the step divides the error by about 4, confirming the method is **second order** |
+| 2.a and 2.b | Effect of the quarantine rate of infected people, `α2`: the higher `α2`, the lower the infection peak |
 
-<p align="center"><img src="imagens/infetados-alpha2.png" width="460" alt="I(t) para diferentes valores de alfa2"></p>
+<p align="center"><img src="imagens/infetados-alpha2.png" width="460" alt="I(t) for different values of alpha2"></p>
 
-## Como correr
+## How to run
 
-Abre a pasta do projeto no MATLAB e corre os Live Scripts (`.mlx`) que estão em `live-scripts/`.
+Open the project folder in MATLAB and run the Live Scripts (`.mlx`) in `live-scripts/`.
