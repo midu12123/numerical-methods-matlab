@@ -8,10 +8,10 @@ Both projects are implemented in MATLAB. Each folder has the main functions (`.m
 
 ## Project 1: Fixed-point iteration and Newton's method
 
-<p align="center"><img src="imagens/pontos-fixos.png" width="420" alt="Plot of g(x) and its fixed points"></p>
+<p align="center"><img src="images/fixed-points.png" width="420" alt="Plot of g(x) and its fixed points"></p>
 
-- **[`ex_1.m`](projeto-1-ponto-fixo-newton/ex_1.m)**: iterates the sequence `x(n+1) = a·x(n)²·(1 − x(n))` and stops when two consecutive iterates differ by less than `ε`, detecting whether the sequence converges and to which limit.
-- **[`ex_2.m`](projeto-1-ponto-fixo-newton/ex_2.m)**: generic **Newton's method**, given the function and its derivative, to find roots of functions (e.g. `6x²(1 − x) = 0.211`).
+- **[`ex_1.m`](project-1-fixed-point-newton/ex_1.m)**: iterates the sequence `x(n+1) = a·x(n)²·(1 − x(n))` and stops when two consecutive iterates differ by less than `ε`, detecting whether the sequence converges and to which limit.
+- **[`ex_2.m`](project-1-fixed-point-newton/ex_2.m)**: generic **Newton's method**, given the function and its derivative, to find roots of functions (e.g. `6x²(1 − x) = 0.211`).
 
 With `a = 6`, the function `g(x) = 6x²(1 − x)` has three fixed points: `x = 0`, `x ≈ 0.21133` and `x ≈ 0.78868`. The project studies which of them the iteration converges to, depending on the starting value.
 
@@ -19,12 +19,12 @@ With `a = 6`, the function `g(x) = 6x²(1 − x)` has three fixed points: `x = 0
 
 ## Project 2: SEIQV epidemic model with Heun's method
 
-<p align="center"><img src="imagens/seiqv-evolucao.png" width="520" alt="Evolution of S, E, I, Q and V over time"></p>
+<p align="center"><img src="images/seiqv-evolution.png" width="520" alt="Evolution of S, E, I, Q and V over time"></p>
 
 Numerical solution of a system of 5 differential equations that splits the population into five groups: **S**usceptible, **E**xposed, **I**nfected, **Q**uarantined and **V**accinated.
 
-- **[`Metodo.m`](projeto-2-modelo-seiqv/Metodo.m)**: **explicit trapezoidal method (Heun)** for systems of ODEs: an Euler step as a predictor, then a correction with the average of the slopes.
-- **[`f.m`](projeto-2-modelo-seiqv/f.m)**: the SEIQV model equations and parameters.
+- **[`Metodo.m`](project-2-seiqv-model/Metodo.m)**: **explicit trapezoidal method (Heun)** for systems of ODEs: an Euler step as a predictor, then a correction with the average of the slopes.
+- **[`f.m`](project-2-seiqv-model/f.m)**: the SEIQV model equations and parameters.
 
 What each exercise does:
 
@@ -35,7 +35,7 @@ What each exercise does:
 | 1.c | Convergence study: halving the step divides the error by about 4, confirming the method is **second order** |
 | 2.a and 2.b | Effect of the quarantine rate of infected people, `α2`: the higher `α2`, the lower the infection peak |
 
-<p align="center"><img src="imagens/infetados-alpha2.png" width="460" alt="I(t) for different values of alpha2"></p>
+<p align="center"><img src="images/infected-alpha2.png" width="460" alt="I(t) for different values of alpha2"></p>
 
 ## How to run
 
